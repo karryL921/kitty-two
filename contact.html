@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - Hello Kitty 梦幻世界</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'kitty-pink': '#FFB6C1',
+                        'kitty-dark-pink': '#FF69B4',
+                        'kitty-light-pink': '#FFF0F5',
+                        'kitty-red': '#FF1493',
+                        'kitty-white': '#FFF5F7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- 头部导航（纯CSS，不依赖Bootstrap） -->
+    <header class="header-container">
+        <div class="container">
+            <div class="nav-inner">
+                <a class="site-logo" href="index.html">
+                    <span class="logo-icon">🎀</span>
+                    <span class="logo-text">Hello Kitty</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="products.html">产品展示</a></li>
+                    <li><a href="gallery.html">图片画廊</a></li>
+                    <li><a class="active" href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="page-title">联系我们</h1>
+                    <p class="page-subtitle">期待听到您的声音</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系信息 -->
+    <section class="content-section">
+        <div class="container">
+            <div class="row">
+                <!-- 联系信息卡片 -->
+                <div class="col-lg-4 col-md-4 col-sm-12 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <div style="width: 80px; height: 80px; background: var(--gradient-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem;">
+                            📍
+                        </div>
+                        <h4 style="color: var(--text-dark); margin-bottom: 15px;">公司地址</h4>
+                        <p style="color: var(--text-medium);">
+                            广东省广州市<br>
+                            Hello Kitty邮电大厦<br>
+                            409号
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-4 col-sm-12 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <div style="width: 80px; height: 80px; background: var(--gradient-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem;">
+                            📞
+                        </div>
+                        <h4 style="color: var(--text-dark); margin-bottom: 15px;">联系电话</h4>
+                        <p style="color: var(--text-medium);">
+                            客服热线：400-888-8888<br>
+                            工作时间：12:00-13:00<br>
+                            周一至周日放假
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-4 col-sm-12 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <div style="width: 80px; height: 80px; background: var(--gradient-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem;">
+                            ✉️
+                        </div>
+                        <h4 style="color: var(--text-dark); margin-bottom: 15px;">电子邮箱</h4>
+                        <p style="color: var(--text-medium);">
+                            客服邮箱：<br>
+                            hello@hellokitty.com<br>
+                            support@hellokitty.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系表单和地图 -->
+    <section class="content-section" style="background: var(--kitty-white);">
+        <div class="container">
+            <div class="row">
+                <!-- 联系表单 -->
+                <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                    <div class="card p-4">
+                        <h3 class="mb-4" style="color: var(--text-dark);">发送消息</h3>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">您的姓名</label>
+                                <input type="text" class="form-control" id="name" placeholder="请输入您的姓名" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">电子邮箱</label>
+                                <input type="email" class="form-control" id="email" placeholder="请输入您的邮箱" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">联系电话</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="请输入您的电话">
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">咨询主题</label>
+                                <select class="form-control" id="subject">
+                                    <option value="">请选择咨询主题</option>
+                                    <option value="product">产品咨询</option>
+                                    <option value="order">订单查询</option>
+                                    <option value="after">售后服务</option>
+                                    <option value="coop">商务合作</option>
+                                    <option value="other">其他问题</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label">留言内容</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="请输入您想要说的话..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-pink w-100" style="padding: 15px; font-size: 1.1rem;">
+                                发送消息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 地图区域 -->
+                <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                    <div class="card h-100">
+                        <div style="height: 100%; min-height: 500px; background: linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center;">
+                            <div style="font-size: 6rem; margin-bottom: 30px;">🗺️</div>
+                            <h3 style="color: white; margin-bottom: 20px;">欢迎来到Hello Kitty梦幻世界</h3>
+                            <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; line-height: 1.8;">
+                                我们的实体店位于广州市中心<br>
+                                交通便利，环境优雅<br>
+                                欢迎前来参观选购
+                            </p>
+                            <div style="margin-top: 30px; padding: 20px 30px; background: rgba(255,255,255,0.2); border-radius: 15px;">
+                                <p style="color: white; margin: 0;">
+                                    <strong>营业时间</strong><br>
+                                    周一至周日 10:00 - 22:00
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">常见问题</h2>
+                <p class="section-subtitle">快速找到您需要的答案</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- 问题1 -->
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFaq(this)">
+                            <span class="faq-title">如何确认产品是正品？</span>
+                            <span class="faq-arrow">▾</span>
+                        </div>
+                        <div class="faq-body">
+                            <p>我们是Hello Kitty官方授权经销商，所有产品均带有正版防伪标识。您可以通过官方网站验证产品真伪，我们承诺假一赔零。</p>
+                        </div>
+                    </div>
+
+                    <!-- 问题2 -->
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFaq(this)">
+                            <span class="faq-title">支持哪些支付方式？</span>
+                            <span class="faq-arrow">▾</span>
+                        </div>
+                        <div class="faq-body">
+                            <p>我们支持支付宝、微信支付、银联卡等多种支付方式。所有支付过程都经过加密处理，确保您的资金安全。</p>
+                        </div>
+                    </div>
+
+                    <!-- 问题3 -->
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFaq(this)">
+                            <span class="faq-title">退换货政策是怎样的？</span>
+                            <span class="faq-arrow">▾</span>
+                        </div>
+                        <div class="faq-body">
+                            <p>我们提供7天无理由退换货服务。如果您对商品不满意，请在收到商品后7天内联系我们，保持商品完好即可办理退换货。</p>
+                        </div>
+                    </div>
+
+                    <!-- 问题4 -->
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFaq(this)">
+                            <span class="faq-title">配送需要多长时间？</span>
+                            <span class="faq-arrow">▾</span>
+                        </div>
+                        <div class="faq-body">
+                            <p>一般情况下，国内订单3-5个工作日送达，偏远地区可能需要5-7个工作日。我们支持顺丰、京东等优质快递服务。</p>
+                        </div>
+                    </div>
+
+                    <!-- 问题5 -->
+                    <div class="faq-item">
+                        <div class="faq-header" onclick="toggleFaq(this)">
+                            <span class="faq-title">如何成为会员享受优惠？</span>
+                            <span class="faq-arrow">▾</span>
+                        </div>
+                        <div class="faq-body">
+                            <p>注册成为我们的会员即可享受9.5折优惠，累计消费满1000元可升级为VIP会员，享受更多专属优惠和生日礼品。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-brand">
+                        <span class="footer-logo">🎀 Hello Kitty</span>
+                        <p class="footer-desc">梦幻世界，可爱无限</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-links">
+                        <h4>快速链接</h4>
+                        <ul>
+                            <li><a href="index.html">首页</a></li>
+                            <li><a href="about.html">关于我们</a></li>
+                            <li><a href="products.html">产品展示</a></li>
+                            <li><a href="contact.html">联系我们</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-contact">
+                        <h4>联系方式</h4>
+                        <p>📧 hello@hellokitty.com</p>
+                        <p>📞 400-888-8888</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link">💕</a>
+                            <a href="#" class="social-link">💖</a>
+                            <a href="#" class="social-link">🎀</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hello Kitty 梦幻世界. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 移动端菜单切换脚本 -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.getElementById('navMenu').classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-menu a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('menuToggle').classList.remove('active');
+                document.getElementById('navMenu').classList.remove('open');
+            });
+        });
+    </script>
+    <script>
+        // ===== FAQ手风琴切换 =====
+        function toggleFaq(header) {
+            // 如果点击的是已经打开的项，则关闭它
+            if (header.classList.contains('active')) {
+                header.classList.remove('active');
+                header.nextElementSibling.classList.remove('open');
+                return;
+            }
+
+            // 关闭所有其他FAQ项
+            document.querySelectorAll('.faq-header').forEach(function(h) {
+                h.classList.remove('active');
+                h.nextElementSibling.classList.remove('open');
+            });
+
+            // 打开当前点击的项
+            header.classList.add('active');
+            header.nextElementSibling.classList.add('open');
+        }
+
+        // 默认打开第一个FAQ项
+        window.addEventListener('DOMContentLoaded', function() {
+            var firstFaq = document.querySelector('.faq-header');
+            if (firstFaq) {
+                firstFaq.classList.add('active');
+                firstFaq.nextElementSibling.classList.add('open');
+            }
+        });
+    </script>
+    <script>
+        // 表单提交处理
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // 简单验证
+            if (name && email && message) {
+                alert('感谢您的留言！我们不接受留言。💕');
+                this.reset();
+            } else {
+                alert('请填写完整信息。');
+            }
+        });
+    </script>
+</body>
+</html>

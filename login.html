@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录 - Hello Kitty 梦幻世界</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'kitty-pink': '#FFB6C1',
+                        'kitty-dark-pink': '#FF69B4',
+                        'kitty-light-pink': '#FFF0F5',
+                        'kitty-red': '#FF1493',
+                        'kitty-white': '#FFF5F7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 登录页面专用样式 */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: var(--gradient-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 装饰元素 */
+        .auth-decoration {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.15;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .auth-decoration:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .auth-decoration:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .auth-decoration:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .auth-decoration:nth-child(4) {
+            bottom: 25%;
+            right: 5%;
+            animation-delay: 3s;
+        }
+
+        .auth-decoration:nth-child(5) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 0.5s;
+        }
+
+        /* 认证卡片 */
+        .auth-card {
+            background: var(--white);
+            border-radius: 30px;
+            box-shadow: var(--shadow-strong);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .auth-header {
+            background: var(--gradient-pink);
+            padding: 40px 30px 30px;
+            text-align: center;
+        }
+
+        .auth-logo {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .auth-title {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .auth-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        .auth-body {
+            padding: 40px 35px;
+        }
+
+        /* 表单样式 */
+        .form-floating {
+            margin-bottom: 20px;
+        }
+
+        .form-floating .form-control {
+            border-radius: 15px;
+            border: 2px solid #E0E0E0;
+            padding: 20px 20px 10px;
+            height: 60px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-floating .form-control:focus {
+            border-color: var(--kitty-pink);
+            box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.2);
+        }
+
+        .form-floating label {
+            padding: 20px 20px 10px;
+            color: var(--text-light);
+        }
+
+        .form-floating .form-control:focus ~ label,
+        .form-floating .form-control:not(:placeholder-shown) ~ label {
+            color: var(--kitty-dark-pink);
+        }
+
+        /* 输入框图标 */
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3rem;
+            z-index: 5;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .input-icon:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* 密码强度指示器 */
+        .password-strength {
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            background: #E0E0E0;
+        }
+
+        .password-strength.weak {
+            background: #FF6B6B;
+            width: 33%;
+        }
+
+        .password-strength.medium {
+            background: #FFB84D;
+            width: 66%;
+        }
+
+        .password-strength.strong {
+            background: #51CF66;
+            width: 100%;
+        }
+
+        /* 复选框样式 */
+        .form-check-input:checked {
+            background-color: var(--kitty-dark-pink);
+            border-color: var(--kitty-dark-pink);
+        }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.25);
+            border-color: var(--kitty-pink);
+        }
+
+        /* 提交按钮 */
+        .btn-auth {
+            background: var(--gradient-pink);
+            border: none;
+            color: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
+            color: var(--white);
+        }
+
+        .btn-auth:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-auth::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-auth:active::after {
+            width: 500px;
+            height: 500px;
+        }
+
+        /* 分隔线 */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #E0E0E0;
+        }
+
+        .auth-divider span {
+            padding: 0 15px;
+        }
+
+        /* 社交登录按钮 */
+        .social-login-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid #E0E0E0;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        .social-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .social-login-btn .social-icon {
+            font-size: 1.3rem;
+        }
+
+        /* 底部链接 */
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #F0F0F0;
+        }
+
+        .auth-footer a {
+            color: var(--kitty-dark-pink);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .auth-footer a:hover {
+            color: var(--kitty-red);
+            text-decoration: underline;
+        }
+
+        /* 表单切换动画 */
+        .auth-form {
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 错误提示 */
+        .error-message {
+            color: #FF6B6B;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        /* 成功提示 */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .success-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            max-width: 400px;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+        }
+
+        /* 加载动画 */
+        .btn-loading .btn-text {
+            visibility: hidden;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            margin: -12px 0 0 -12px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 576px) {
+            .auth-card {
+                border-radius: 25px;
+            }
+
+            .auth-header {
+                padding: 30px 20px 25px;
+            }
+
+            .auth-body {
+                padding: 30px 25px;
+            }
+
+            .auth-logo {
+                font-size: 3rem;
+            }
+
+            .auth-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录/注册区域 -->
+    <section class="auth-container">
+        <!-- 装饰元素 -->
+        <div class="auth-decoration">🎀</div>
+        <div class="auth-decoration">🧸</div>
+        <div class="auth-decoration">🌸</div>
+        <div class="auth-decoration">💝</div>
+        <div class="auth-decoration">⭐</div>
+
+        <!-- 认证卡片 -->
+        <div class="auth-card">
+            <!-- 头部 -->
+            <div class="auth-header">
+                <div class="auth-logo">🐱</div>
+                <h1 class="auth-title" id="authTitle">欢迎回来</h1>
+                <p class="auth-subtitle" id="authSubtitle">登录你的 Hello Kitty 账号</p>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="auth-body">
+                <!-- 登录表单 -->
+                <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                    <div class="form-floating input-icon-wrapper">
+                        <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+                        <label for="loginEmail">📧 邮箱地址</label>
+                        <span class="input-icon">📧</span>
+                    </div>
+                    <div class="error-message" id="loginEmailError">请输入有效的邮箱地址</div>
+
+                    <div class="form-floating input-icon-wrapper">
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                        <label for="loginPassword">🔒 密码</label>
+                        <span class="input-icon" onclick="togglePassword('loginPassword', this)">👁️</span>
+                    </div>
+                    <div class="error-message" id="loginPasswordError">密码不能为空</div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe" style="color: var(--text-medium); font-size: 0.9rem;">
+                                记住我
+                            </label>
+                        </div>
+                        <a href="#" style="color: var(--kitty-dark-pink); font-size: 0.9rem; text-decoration: none;">
+                            忘记密码？
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn-auth" id="loginBtn">
+                        <span class="btn-text">🎀 登录</span>
+                    </button>
+
+                    <div class="auth-divider">
+                        <span>或者使用以下方式登录</span>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button type="button" class="social-login-btn flex-grow-1">
+                            <span class="social-icon">📱</span>
+                            <span>微信登录</span>
+                        </button>
+                        <button type="button" class="social-login-btn flex-grow-1">
+                            <span class="social-icon">💬</span>
+                            <span>QQ登录</span>
+                        </button>
+                    </div>
+
+                    <div class="auth-footer">
+                        <p style="color: var(--text-medium); margin: 0;">
+                            还没有账号？
+                            <a href="#" onclick="switchToRegister()">立即注册</a>
+                        </p>
+                    </div>
+                </form>
+
+                <!-- 注册表单 -->
+                <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                    <div class="form-floating input-icon-wrapper">
+                        <input type="text" class="form-control" id="registerName" placeholder="Username" required>
+                        <label for="registerName">👤 用户名</label>
+                        <span class="input-icon">👤</span>
+                    </div>
+                    <div class="error-message" id="registerNameError">用户名至少需要3个字符</div>
+
+                    <div class="form-floating input-icon-wrapper">
+                        <input type="email" class="form-control" id="registerEmail" placeholder="name@example.com" required>
+                        <label for="registerEmail">📧 邮箱地址</label>
+                        <span class="input-icon">📧</span>
+                    </div>
+                    <div class="error-message" id="registerEmailError">请输入有效的邮箱地址</div>
+
+                    <div class="form-floating input-icon-wrapper">
+                        <input type="password" class="form-control" id="registerPassword" placeholder="Password" required oninput="checkPasswordStrength(this.value)">
+                        <label for="registerPassword">🔒 密码</label>
+                        <span class="input-icon" onclick="togglePassword('registerPassword', this)">👁️</span>
+                    </div>
+                    <div class="password-strength" id="passwordStrength"></div>
+                    <div class="error-message" id="registerPasswordError">密码至少需要6个字符</div>
+
+                    <div class="form-floating input-icon-wrapper mt-3">
+                        <input type="password" class="form-control" id="registerConfirmPassword" placeholder="Confirm Password" required>
+                        <label for="registerConfirmPassword">🔒 确认密码</label>
+                        <span class="input-icon" onclick="togglePassword('registerConfirmPassword', this)">👁️</span>
+                    </div>
+                    <div class="error-message" id="registerConfirmError">两次输入的密码不一致</div>
+
+                    <div class="form-check mb-4 mt-3">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms" style="color: var(--text-medium); font-size: 0.9rem;">
+                            我已阅读并同意 <a href="#" style="color: var(--kitty-dark-pink);">服务条款</a> 和 <a href="#" style="color: var(--kitty-dark-pink);">隐私政策</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-auth" id="registerBtn">
+                        <span class="btn-text">🎀 注册</span>
+                    </button>
+
+                    <div class="auth-footer">
+                        <p style="color: var(--text-medium); margin: 0;">
+                            已有账号？
+                            <a href="#" onclick="switchToLogin()">立即登录</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功提示 -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-card">
+            <div class="success-icon">🎉</div>
+            <h2 style="color: var(--text-dark); margin-bottom: 10px;" id="successTitle">登录成功！</h2>
+            <p style="color: var(--text-medium); margin-bottom: 25px;" id="successMessage">欢迎回到 Hello Kitty 梦幻世界</p>
+            <button class="btn-auth" onclick="closeSuccess()">
+                <span class="btn-text">✨ 开始探索</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="margin-top: 0; padding-top: 20px; border-top: none;">
+                <p>&copy; 2026 Hello Kitty 梦幻世界. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== 表单切换功能 =====
+        function switchToRegister() {
+            event.preventDefault();
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('registerForm').classList.add('active');
+            document.getElementById('authTitle').textContent = '加入我们';
+            document.getElementById('authSubtitle').textContent = '创建你的 Hello Kitty 账号';
+            clearErrors();
+        }
+
+        function switchToLogin() {
+            event.preventDefault();
+            document.getElementById('registerForm').classList.remove('active');
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('authTitle').textContent = '欢迎回来';
+            document.getElementById('authSubtitle').textContent = '登录你的 Hello Kitty 账号';
+            clearErrors();
+        }
+
+        // ===== 密码显示/隐藏 =====
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                icon.textContent = '👁️';
+            }
+        }
+
+        // ===== 密码强度检测 =====
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('passwordStrength');
+
+            if (password.length === 0) {
+                strengthBar.className = 'password-strength';
+                return;
+            }
+
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[A-Z]/.test(password) && /[a-z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+            if (strength <= 2) {
+                strengthBar.className = 'password-strength weak';
+            } else if (strength <= 3) {
+                strengthBar.className = 'password-strength medium';
+            } else {
+                strengthBar.className = 'password-strength strong';
+            }
+        }
+
+        // ===== 清除错误信息 =====
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.remove('show');
+            });
+        }
+
+        // ===== 显示错误信息 =====
+        function showError(elementId) {
+            document.getElementById(elementId).classList.add('show');
+        }
+
+        // ===== 邮箱验证 =====
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // ===== 登录处理 =====
+        function handleLogin(event) {
+            event.preventDefault();
+            clearErrors();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('loginBtn');
+
+            let isValid = true;
+
+            if (!isValidEmail(email)) {
+                showError('loginEmailError');
+                isValid = false;
+            }
+
+            if (password.length === 0) {
+                showError('loginPasswordError');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // 显示加载状态
+                btn.classList.add('btn-loading');
+                btn.disabled = true;
+
+                // 模拟登录请求
+                setTimeout(function() {
+                    btn.classList.remove('btn-loading');
+                    btn.disabled = false;
+
+                    // 显示成功提示
+                    document.getElementById('successTitle').textContent = '登录成功！';
+                    document.getElementById('successMessage').textContent = '欢迎回到 Hello Kitty 梦幻世界';
+                    document.getElementById('successOverlay').style.display = 'flex';
+                }, 1500);
+            }
+        }
+
+        // ===== 注册处理 =====
+        function handleRegister(event) {
+            event.preventDefault();
+            clearErrors();
+
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const btn = document.getElementById('registerBtn');
+
+            let isValid = true;
+
+            if (name.length < 3) {
+                showError('registerNameError');
+                isValid = false;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('registerEmailError');
+                isValid = false;
+            }
+
+            if (password.length < 6) {
+                showError('registerPasswordError');
+                isValid = false;
+            }
+
+            if (password !== confirmPassword) {
+                showError('registerConfirmError');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // 显示加载状态
+                btn.classList.add('btn-loading');
+                btn.disabled = true;
+
+                // 模拟注册请求
+                setTimeout(function() {
+                    btn.classList.remove('btn-loading');
+                    btn.disabled = false;
+
+                    // 显示成功提示
+                    document.getElementById('successTitle').textContent = '注册成功！';
+                    document.getElementById('successMessage').textContent = '欢迎加入 Hello Kitty 梦幻世界';
+                    document.getElementById('successOverlay').style.display = 'flex';
+                }, 1500);
+            }
+        }
+
+        // ===== 关闭成功提示 =====
+        function closeSuccess() {
+            document.getElementById('successOverlay').style.display = 'none';
+            // 登录/注册成功后跳转到首页
+            window.location.href = 'index.html';
+        }
+
+        // ESC 关闭成功提示
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSuccess();
+            }
+        });
+    </script>
+</body>
+</html>

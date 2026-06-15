@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片画廊 - Hello Kitty 梦幻世界</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'kitty-pink': '#FFB6C1',
+                        'kitty-dark-pink': '#FF69B4',
+                        'kitty-light-pink': '#FFF0F5',
+                        'kitty-red': '#FF1493',
+                        'kitty-white': '#FFF5F7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- 头部导航（纯CSS，不依赖Bootstrap） -->
+    <header class="header-container">
+        <div class="container">
+            <div class="nav-inner">
+                <a class="site-logo" href="index.html">
+                    <span class="logo-icon">🎀</span>
+                    <span class="logo-text">Hello Kitty</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="products.html">产品展示</a></li>
+                    <li><a class="active" href="gallery.html">图片画廊</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="page-title">图片画廊</h1>
+                    <p class="page-subtitle">记录每一个可爱瞬间</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 画廊区域 -->
+    <section class="content-section">
+        <div class="container">
+            <!-- 画廊网格 -->
+            <div class="row g-4" id="galleryGrid">
+                <!-- 第一批图片 (初始显示) -->
+                <!-- 图片1 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🎀
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">经典蝴蝶结</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">Hello Kitty标志性装饰</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片2 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFF0F5 0%, #FFB6C1 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🧸
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">可爱玩偶</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">陪伴你的每一个夜晚</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片3 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🌸
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">樱花季节</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">春日里的粉色浪漫</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片4 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFC0CB 0%, #FFB6C1 50%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            💝
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">爱心礼物</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">传递爱与温暖</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片5 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFE4E1 0%, #FFC0CB 50%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🎂
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">生日派对</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">庆祝特别的日子</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片6 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFF5F7 0%, #FFB6C1 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🎈
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">欢乐时光</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">充满快乐的每一天</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二批图片 (初始隐藏，点击加载更多后显示) -->
+                <!-- 图片7 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🌟
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">闪耀时刻</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">星光下的梦幻</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片8 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            💕
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">爱心满满</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">满满的爱与关怀</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片9 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFF0F5 0%, #FFC0CB 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🎁
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">惊喜礼物</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">打开快乐的盒子</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片10 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFB6C1 0%, #FF1493 50%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🌈
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">彩虹梦境</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">绚丽多彩的世界</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片11 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🦋
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">蝴蝶翩翩</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">轻盈飞舞的精灵</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片12 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFC0CB 0%, #FF69B4 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🌺
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">花朵盛开</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">绽放美丽与芬芳</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第三批图片 (初始隐藏，第二次点击加载更多后显示) -->
+                <!-- 图片13 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFF0F5 0%, #FFB6C1 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🎪
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">梦幻马戏团</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">奇妙欢乐的表演</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片14 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFE4E1 0%, #FFC0CB 50%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🍭
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">甜蜜糖果</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">甜甜的粉色回忆</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片15 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🎠
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">旋转木马</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">童话般的游乐园</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片16 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFF5F7 0%, #FFB6C1 50%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            ⭐
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">星星点灯</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">照亮你的夜晚</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片17 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFC0CB 0%, #FFB6C1 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🧁
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">纸杯蛋糕</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">甜蜜的小点心</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片18 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 gallery-item-wrapper" style="display: none;">
+                    <div class="gallery-item" style="position: relative; overflow: hidden; border-radius: 20px; cursor: pointer;" onclick="openModal(this)">
+                        <div style="height: 300px; background: linear-gradient(135deg, #FFE4E1 0%, #FF69B4 50%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem; transition: transform 0.3s ease;">
+                            🌙
+                        </div>
+                        <div class="gallery-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 30px 20px 20px; opacity: 0; transition: opacity 0.3s ease;">
+                            <h5 style="color: white; margin: 0;">月光晚安</h5>
+                            <p style="color: rgba(255,255,255,0.8); margin: 5px 0 0; font-size: 0.9rem;">温柔的夜晚祝福</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 加载更多 -->
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <button class="btn btn-pink" id="loadMoreBtn" style="padding: 15px 50px; font-size: 1.1rem;">
+                        加载更多图片
+                    </button>
+                    <p id="loadMoreStatus" style="color: var(--text-medium); margin-top: 15px; display: none;">已显示全部图片</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图片模态框 -->
+    <div id="imageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center;" onclick="closeModal()">
+        <div style="position: relative; max-width: 90%; max-height: 90%;" onclick="event.stopPropagation()">
+            <div id="modalContent" style="font-size: 15rem; text-align: center;"></div>
+            <button onclick="closeModal()" style="position: absolute; top: -50px; right: 0; background: none; border: none; color: white; font-size: 2rem; cursor: pointer;">✕</button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-brand">
+                        <span class="footer-logo">🎀 Hello Kitty</span>
+                        <p class="footer-desc">梦幻世界，可爱无限</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-links">
+                        <h4>快速链接</h4>
+                        <ul>
+                            <li><a href="index.html">首页</a></li>
+                            <li><a href="about.html">关于我们</a></li>
+                            <li><a href="products.html">产品展示</a></li>
+                            <li><a href="contact.html">联系我们</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-contact">
+                        <h4>联系方式</h4>
+                        <p>📧 hello@hellokitty.com</p>
+                        <p>📞 400-888-8888</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link">💕</a>
+                            <a href="#" class="social-link">💖</a>
+                            <a href="#" class="social-link">🎀</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hello Kitty 梦幻世界. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== 移动端菜单切换 =====
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.getElementById('navMenu').classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-menu a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('menuToggle').classList.remove('active');
+                document.getElementById('navMenu').classList.remove('open');
+            });
+        });
+
+        // ===== 画廊悬停效果 =====
+        function initGalleryHover() {
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.querySelector('div').style.transform = 'scale(1.1)';
+                    this.querySelector('.gallery-overlay').style.opacity = '1';
+                });
+                item.addEventListener('mouseleave', function() {
+                    this.querySelector('div').style.transform = 'scale(1)';
+                    this.querySelector('.gallery-overlay').style.opacity = '0';
+                });
+            });
+        }
+        initGalleryHover();
+
+        // ===== 模态框功能 =====
+        function openModal(element) {
+            const emoji = element.querySelector('div').textContent;
+            document.getElementById('modalContent').textContent = emoji;
+            document.getElementById('imageModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // ===== 加载更多功能 =====
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const loadMoreStatus = document.getElementById('loadMoreStatus');
+        const allItems = document.querySelectorAll('.gallery-item-wrapper');
+        const itemsPerLoad = 6; // 每次加载6张图片
+        let currentlyVisible = 6; // 初始显示6张
+        let isLoading = false;
+
+        // 更新按钮状态
+        function updateLoadMoreButton() {
+            if (currentlyVisible >= allItems.length) {
+                loadMoreBtn.style.display = 'none';
+                loadMoreStatus.style.display = 'block';
+            }
+        }
+
+        // 加载更多图片
+        loadMoreBtn.addEventListener('click', function() {
+            if (isLoading) return;
+            isLoading = true;
+
+            // 显示加载状态
+            loadMoreBtn.textContent = '加载中...';
+            loadMoreBtn.disabled = true;
+
+            // 模拟加载延迟
+            setTimeout(function() {
+                let hiddenItems = [];
+                allItems.forEach(function(item) {
+                    if (item.style.display === 'none') {
+                        hiddenItems.push(item);
+                    }
+                });
+
+                // 显示下一批图片
+                let count = 0;
+                hiddenItems.forEach(function(item) {
+                    if (count < itemsPerLoad) {
+                        item.style.display = '';
+                        // 添加淡入动画
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(function() {
+                            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 50 + count * 100);
+                        count++;
+                        currentlyVisible++;
+                    }
+                });
+
+                // 重新初始化悬停效果
+                initGalleryHover();
+
+                // 恢复按钮状态
+                loadMoreBtn.textContent = '加载更多图片';
+                loadMoreBtn.disabled = false;
+                isLoading = false;
+
+                // 更新按钮状态
+                updateLoadMoreButton();
+            }, 800);
+        });
+    </script>
+</body>
+</html>

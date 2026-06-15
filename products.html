@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品展示 - Hello Kitty 梦幻世界</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 购物车徽章 */
+        .view-cart-btn {
+            transition: all 0.3s ease;
+        }
+
+        .view-cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #FF6B6B;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        /* 添加成功提示 */
+        .add-cart-toast {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px 30px;
+            box-shadow: var(--shadow-strong);
+            z-index: 2000;
+            display: none;
+            animation: slideInRight 0.5s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .toast-icon {
+            font-size: 2.5rem;
+            animation: bounce 0.5s ease;
+        }
+
+        .toast-message h5 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin: 0 0 5px 0;
+        }
+
+        .toast-message p {
+            color: var(--text-medium);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* 按钮点击动画 */
+        .btn-add-cart {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-add-cart:active {
+            transform: scale(0.95);
+        }
+
+        .btn-add-cart.added {
+            background: linear-gradient(135deg, #51CF66 0%, #40C057 100%) !important;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'kitty-pink': '#FFB6C1',
+                        'kitty-dark-pink': '#FF69B4',
+                        'kitty-light-pink': '#FFF0F5',
+                        'kitty-red': '#FF1493',
+                        'kitty-white': '#FFF5F7',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- 头部导航（纯CSS，不依赖Bootstrap） -->
+    <header class="header-container">
+        <div class="container">
+            <div class="nav-inner">
+                <a class="site-logo" href="index.html">
+                    <span class="logo-icon">🎀</span>
+                    <span class="logo-text">Hello Kitty</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a class="active" href="products.html">产品展示</a></li>
+                    <li><a href="gallery.html">图片画廊</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="page-title">产品展示</h1>
+                    <p class="page-subtitle">探索Hello Kitty的可爱世界</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品分类 -->
+    <section class="content-section">
+        <div class="container">
+            <!-- 分类标签 -->
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <div class="d-flex justify-content-center flex-wrap gap-3">
+                        <button class="btn btn-pink filter-btn active" data-category="all">全部产品</button>
+                        <button class="btn btn-outline-primary filter-btn" data-category="plush" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink); border-radius: 25px; padding: 10px 25px;">毛绒玩偶</button>
+                        <button class="btn btn-outline-primary filter-btn" data-category="stationery" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink); border-radius: 25px; padding: 10px 25px;">文具用品</button>
+                        <button class="btn btn-outline-primary filter-btn" data-category="home" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink); border-radius: 25px; padding: 10px 25px;">家居生活</button>
+                        <button class="btn btn-outline-primary filter-btn" data-category="clothing" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink); border-radius: 25px; padding: 10px 25px;">服装配饰</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品网格 -->
+            <div class="row" id="productGrid">
+                <!-- 产品1 - 毛绒玩偶 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="plush">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🧸
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">经典Hello Kitty玩偶</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">柔软舒适，正版授权</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥128</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product1', '经典Hello Kitty玩偶', 128, '🧸', 'linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 100%)', '柔软舒适，正版授权')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品2 - 服装配饰 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="clothing">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFF0F5 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🎒
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">可爱双肩背包</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">大容量，多口袋设计</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥268</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product2', '可爱双肩背包', 268, '🎒', 'linear-gradient(135deg, #FFF0F5 0%, #FF69B4 100%)', '大容量，多口袋设计')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品3 - 家居生活 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="home">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFB6C1 0%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            ☕
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">陶瓷马克杯套装</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">精美礼盒，送礼首选</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥88</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product3', '陶瓷马克杯套装', 88, '☕', 'linear-gradient(135deg, #FFB6C1 0%, #FF1493 100%)', '精美礼盒，送礼首选')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品4 - 文具用品 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="stationery">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            📝
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">文具套装礼盒</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">笔记本+笔+贴纸组合</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥58</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product4', '文具套装礼盒', 58, '📝', 'linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%)', '笔记本+笔+贴纸组合')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品5 - 家居生活 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="home">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🛏️
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">床上四件套</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">纯棉材质，舒适亲肤</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥368</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product5', '床上四件套', 368, '🛏️', 'linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 100%)', '纯棉材质，舒适亲肤')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品6 - 服装配饰 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="clothing">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFF0F5 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🧣
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">保暖围巾手套套装</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">冬季必备，温暖可爱</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥158</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product6', '保暖围巾手套套装', 158, '🧣', 'linear-gradient(135deg, #FFF0F5 0%, #FF69B4 100%)', '冬季必备，温暖可爱')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品7 - 服装配饰 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="clothing">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFB6C1 0%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            📱
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">手机壳系列</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">多型号可选，防摔保护</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥48</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product7', '手机壳系列', 48, '📱', 'linear-gradient(135deg, #FFB6C1 0%, #FF1493 100%)', '多型号可选，防摔保护')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品8 - 文具用品 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="stationery">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🎨
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">绘画工具套装</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">彩铅+水彩+画本组合</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥98</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product8', '绘画工具套装', 98, '🎨', 'linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%)', '彩铅+水彩+画本组合')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品9 - 毛绒玩偶 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="plush" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFE4E1 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🐱
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">迷你Hello Kitty挂件</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">精致小巧，可挂包包</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥38</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product9', '迷你Hello Kitty挂件', 38, '🐱', 'linear-gradient(135deg, #FFE4E1 0%, #FF69B4 100%)', '精致小巧，可挂包包')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品10 - 家居生活 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="home" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFF0F5 0%, #FFB6C1 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🧸
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty抱枕</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">超柔面料，可爱造型</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥89</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product10', 'Hello Kitty抱枕', 89, '🧸', 'linear-gradient(135deg, #FFF0F5 0%, #FFB6C1 100%)', '超柔面料，可爱造型')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品11 - 服装配饰 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="clothing" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            👗
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty连衣裙</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">甜美可爱，多种尺码</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥198</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product11', 'Hello Kitty连衣裙', 198, '👗', 'linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%)', '甜美可爱，多种尺码')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品12 - 文具用品 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="stationery" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFC0CB 0%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            📒
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty笔记本</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">精装硬壳，内页精美</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥35</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product12', 'Hello Kitty笔记本', 35, '📒', 'linear-gradient(135deg, #FFC0CB 0%, #FF1493 100%)', '精装硬壳，内页精美')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品13 - 毛绒玩偶 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="plush" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFE4E1 0%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🎀
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">巨型Hello Kitty公仔</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">80cm超大尺寸，送礼佳品</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥298</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product13', '巨型Hello Kitty公仔', 298, '🎀', 'linear-gradient(135deg, #FFE4E1 0%, #FF1493 100%)', '80cm超大尺寸，送礼佳品')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品14 - 家居生活 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="home" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFF0F5 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🫧
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty香薰机</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">超声波静音，七彩灯光</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥168</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product14', 'Hello Kitty香薰机', 168, '🫧', 'linear-gradient(135deg, #FFF0F5 0%, #FF69B4 100%)', '超声波静音，七彩灯光')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品15 - 服装配饰 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="clothing" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFB6C1 0%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            👟
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty帆布鞋</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">经典款式，舒适百搭</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥228</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product15', 'Hello Kitty帆布鞋', 228, '👟', 'linear-gradient(135deg, #FFB6C1 0%, #FF1493 100%)', '经典款式，舒适百搭')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品16 - 文具用品 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="stationery" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            ✏️
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty中性笔套装</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">12支装，书写顺滑</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥28</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product16', 'Hello Kitty中性笔套装', 28, '✏️', 'linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%)', '12支装，书写顺滑')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品17 - 毛绒玩偶 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="plush" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🎎
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty音乐盒</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">精致工艺，悦耳旋律</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥188</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product17', 'Hello Kitty音乐盒', 188, '🎎', 'linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 100%)', '精致工艺，悦耳旋律')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品18 - 家居生活 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="home" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFF0F5 0%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🧴
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty收纳盒</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">桌面整理，可爱实用</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥68</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product18', 'Hello Kitty收纳盒', 68, '🧴', 'linear-gradient(135deg, #FFF0F5 0%, #FF1493 100%)', '桌面整理，可爱实用')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品19 - 服装配饰 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="clothing" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            👒
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty渔夫帽</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">防晒遮阳，时尚百搭</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥78</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product19', 'Hello Kitty渔夫帽', 78, '👒', 'linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%)', '防晒遮阳，时尚百搭')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品20 - 文具用品 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="stationery" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFC0CB 0%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            📐
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty尺规套装</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">学习必备，可爱实用</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥22</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product20', 'Hello Kitty尺规套装', 22, '📐', 'linear-gradient(135deg, #FFC0CB 0%, #FF1493 100%)', '学习必备，可爱实用')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品21 - 毛绒玩偶 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="plush" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFE4E1 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🧸
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty情侣玩偶</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">一对装，甜蜜礼物</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥258</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product21', 'Hello Kitty情侣玩偶', 258, '🧸', 'linear-gradient(135deg, #FFE4E1 0%, #FF69B4 100%)', '一对装，甜蜜礼物')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品22 - 家居生活 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="home" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFF0F5 0%, #FFB6C1 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            💡
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty小夜灯</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">温馨柔光，伴你入眠</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥99</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product22', 'Hello Kitty小夜灯', 99, '💡', 'linear-gradient(135deg, #FFF0F5 0%, #FFB6C1 100%)', '温馨柔光，伴你入眠')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品23 - 服装配饰 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="clothing" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFB6C1 0%, #FF1493 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🧦
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty袜子礼盒</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">6双装，纯棉舒适</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥68</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product23', 'Hello Kitty袜子礼盒', 68, '🧦', 'linear-gradient(135deg, #FFB6C1 0%, #FF1493 100%)', '6双装，纯棉舒适')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品24 - 文具用品 -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="stationery" style="display: none;">
+                    <div class="card product-card">
+                        <div style="height: 250px; background: linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem;">
+                            🎒
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title" style="color: var(--text-dark); font-weight: 600;">Hello Kitty笔袋</h5>
+                            <p class="card-text" style="color: var(--text-medium); font-size: 0.9rem;">大容量，多层设计</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span style="color: var(--kitty-dark-pink); font-weight: 700; font-size: 1.2rem;">¥45</span>
+                                <button class="btn btn-pink btn-add-cart" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('product24', 'Hello Kitty笔袋', 45, '🎒', 'linear-gradient(135deg, #FFC0CB 0%, #FF69B4 100%)', '大容量，多层设计')">加入购物车</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分页和购物车按钮 -->
+            <div class="row mt-4" id="paginationContainer">
+                <div class="col-12">
+                    <div class="d-flex justify-content-center align-items-center flex-wrap gap-3">
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center mb-0" id="pagination">
+                                <li class="page-item disabled" id="prevPage">
+                                    <a class="page-link" href="#" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink);">上一页</a>
+                                </li>
+                                <li class="page-item active" data-page="1">
+                                    <a class="page-link" href="#" style="background: var(--gradient-pink); border-color: var(--kitty-pink);">1</a>
+                                </li>
+                                <li class="page-item" data-page="2">
+                                    <a class="page-link" href="#" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink);">2</a>
+                                </li>
+                                <li class="page-item" data-page="3">
+                                    <a class="page-link" href="#" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink);">3</a>
+                                </li>
+                                <li class="page-item" id="nextPage">
+                                    <a class="page-link" href="#" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink);">下一页</a>
+                                </li>
+                            </ul>
+                        </nav>
+                        <a href="cart.html" class="btn btn-pink view-cart-btn" style="padding: 10px 25px; border-radius: 25px; font-weight: 600; position: relative;">
+                            🛒 查看购物车
+                            <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 添加成功提示 -->
+    <div class="add-cart-toast" id="addCartToast">
+        <div class="toast-content">
+            <span class="toast-icon" id="toastIcon">✅</span>
+            <div class="toast-message">
+                <h5 id="toastTitle">添加成功！</h5>
+                <p id="toastText">商品已加入购物车</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-brand">
+                        <span class="footer-logo">🎀 Hello Kitty</span>
+                        <p class="footer-desc">梦幻世界，可爱无限</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-links">
+                        <h4>快速链接</h4>
+                        <ul>
+                            <li><a href="index.html">首页</a></li>
+                            <li><a href="about.html">关于我们</a></li>
+                            <li><a href="products.html">产品展示</a></li>
+                            <li><a href="contact.html">联系我们</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="footer-contact">
+                        <h4>联系方式</h4>
+                        <p>📧 hello@hellokitty.com</p>
+                        <p>📞 400-888-8888</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link">💕</a>
+                            <a href="#" class="social-link">💖</a>
+                            <a href="#" class="social-link">🎀</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hello Kitty 梦幻世界. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 移动端菜单切换脚本 -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.getElementById('navMenu').classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-menu a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('menuToggle').classList.remove('active');
+                document.getElementById('navMenu').classList.remove('open');
+            });
+        });
+    </script>
+
+    <!-- 购物车功能脚本 -->
+    <script>
+        // ===== 购物车管理类 =====
+        class ShoppingCart {
+            constructor() {
+                this.items = JSON.parse(localStorage.getItem('cartItems')) || [];
+            }
+
+            // 保存到 localStorage
+            save() {
+                localStorage.setItem('cartItems', JSON.stringify(this.items));
+            }
+
+            // 添加商品
+            addItem(product) {
+                const existingItem = this.items.find(item => item.id === product.id);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    this.items.push({
+                        ...product,
+                        quantity: 1
+                    });
+                }
+                this.save();
+                this.updateBadge();
+            }
+
+            // 获取总数量
+            getTotalQuantity() {
+                return this.items.reduce((total, item) => total + item.quantity, 0);
+            }
+
+            // 更新徽章
+            updateBadge() {
+                const badge = document.getElementById('cartBadge');
+                const total = this.getTotalQuantity();
+                if (total > 0) {
+                    badge.style.display = 'flex';
+                    badge.textContent = total > 99 ? '99+' : total;
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        // 创建购物车实例
+        const cart = new ShoppingCart();
+
+        // ===== 添加到购物车 =====
+        function addToCart(id, name, price, icon, gradient, description) {
+            // 添加商品
+            cart.addItem({
+                id: id,
+                name: name,
+                price: price,
+                icon: icon,
+                gradient: gradient,
+                description: description
+            });
+
+            // 显示提示
+            showToast(icon, '添加成功！', `${name} 已加入购物车`);
+
+            // 按钮动画
+            const btn = event.target;
+            btn.classList.add('added');
+            btn.textContent = '✓ 已添加';
+            setTimeout(function() {
+                btn.classList.remove('added');
+                btn.textContent = '加入购物车';
+            }, 1500);
+        }
+
+        // ===== 显示提示 =====
+        function showToast(icon, title, text) {
+            const toast = document.getElementById('addCartToast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastText').textContent = text;
+
+            toast.style.display = 'block';
+
+            // 3秒后自动隐藏
+            setTimeout(function() {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // 初始化徽章
+        cart.updateBadge();
+    </script>
+
+    <!-- 产品筛选和分页脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productItems = document.querySelectorAll('.product-item');
+            const paginationItems = document.querySelectorAll('#pagination .page-item[data-page]');
+            const prevPageBtn = document.getElementById('prevPage');
+            const nextPageBtn = document.getElementById('nextPage');
+            const itemsPerPage = 8;
+            let currentPage = 1;
+            let currentCategory = 'all';
+
+            // 获取筛选后的产品列表
+            function getFilteredItems() {
+                if (currentCategory === 'all') {
+                    return Array.from(productItems);
+                }
+                return Array.from(productItems).filter(function(item) {
+                    return item.getAttribute('data-category') === currentCategory;
+                });
+            }
+
+            // 计算总页数
+            function getTotalPages() {
+                var filteredItems = getFilteredItems();
+                return Math.ceil(filteredItems.length / itemsPerPage);
+            }
+
+            // 显示指定页的产品
+            function showPage(page) {
+                var filteredItems = getFilteredItems();
+                var totalPages = getTotalPages();
+
+                // 确保页码有效
+                if (page < 1) page = 1;
+                if (page > totalPages) page = totalPages;
+
+                currentPage = page;
+
+                // 计算当前页的产品范围
+                var startIndex = (page - 1) * itemsPerPage;
+                var endIndex = startIndex + itemsPerPage;
+
+                // 隐藏所有产品
+                productItems.forEach(function(item) {
+                    item.style.display = 'none';
+                });
+
+                // 显示当前页的产品
+                filteredItems.forEach(function(item, index) {
+                    if (index >= startIndex && index < endIndex) {
+                        item.style.display = '';
+                        // 添加淡入动画
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(function() {
+                            item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 50 + (index - startIndex) * 50);
+                    }
+                });
+
+                // 更新分页按钮状态
+                updatePagination(totalPages);
+            }
+
+            // 更新分页按钮
+            function updatePagination(totalPages) {
+                var paginationContainer = document.getElementById('pagination');
+                var paginationHTML = '';
+
+                // 上一页按钮
+                paginationHTML += '<li class="page-item ' + (currentPage === 1 ? 'disabled' : '') + '" id="prevPage">';
+                paginationHTML += '<a class="page-link" href="#" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink);">上一页</a>';
+                paginationHTML += '</li>';
+
+                // 页码按钮
+                for (var i = 1; i <= totalPages; i++) {
+                    paginationHTML += '<li class="page-item ' + (i === currentPage ? 'active' : '') + '" data-page="' + i + '">';
+                    paginationHTML += '<a class="page-link" href="#" style="' + (i === currentPage ? 'background: var(--gradient-pink); border-color: var(--kitty-pink);' : 'border-color: var(--kitty-pink); color: var(--kitty-dark-pink);') + '">' + i + '</a>';
+                    paginationHTML += '</li>';
+                }
+
+                // 下一页按钮
+                paginationHTML += '<li class="page-item ' + (currentPage === totalPages ? 'disabled' : '') + '" id="nextPage">';
+                paginationHTML += '<a class="page-link" href="#" style="border-color: var(--kitty-pink); color: var(--kitty-dark-pink);">下一页</a>';
+                paginationHTML += '</li>';
+
+                paginationContainer.innerHTML = paginationHTML;
+
+                // 重新绑定分页事件
+                bindPaginationEvents();
+            }
+
+            // 绑定分页事件
+            function bindPaginationEvents() {
+                // 页码点击事件
+                document.querySelectorAll('#pagination .page-item[data-page]').forEach(function(item) {
+                    item.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        var page = parseInt(this.getAttribute('data-page'));
+                        showPage(page);
+                        // 滚动到产品区域
+                        document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                });
+
+                // 上一页按钮
+                var prevBtn = document.getElementById('prevPage');
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (!this.classList.contains('disabled')) {
+                            showPage(currentPage - 1);
+                            document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                }
+
+                // 下一页按钮
+                var nextBtn = document.getElementById('nextPage');
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (!this.classList.contains('disabled')) {
+                            showPage(currentPage + 1);
+                            document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                }
+            }
+
+            // 分类筛选按钮点击事件
+            filterButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    // 获取筛选类别
+                    currentCategory = this.getAttribute('data-category');
+                    currentPage = 1;
+
+                    // 更新按钮状态
+                    filterButtons.forEach(function(btn) {
+                        btn.classList.remove('active');
+                        btn.classList.remove('btn-pink');
+                        btn.classList.add('btn-outline-primary');
+                    });
+                    this.classList.add('active');
+                    this.classList.remove('btn-outline-primary');
+                    this.classList.add('btn-pink');
+
+                    // 显示第一页
+                    showPage(1);
+                });
+            });
+
+            // 初始化：显示第一页
+            showPage(1);
+        });
+    </script>
+</body>
+</html>
